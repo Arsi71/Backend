@@ -21,11 +21,12 @@ export const getproduct=async(req,res)=>{
 
 export const createproduct=async(req, res)=>{
     try {
-        const {name,price,description}=req.body
+        const {name,price,description,imageUrl}=req.body
         const product=await productmodel.create({
             name,
             price,
-            description
+            description,
+            imageUrl
         })
         res.status(200).json(product)
 
